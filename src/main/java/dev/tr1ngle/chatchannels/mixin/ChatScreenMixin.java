@@ -1,7 +1,7 @@
 package dev.tr1ngle.chatchannels.mixin;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import org.lwjgl.glfw.GLFW;
+import org.lwjgl.sdl.SDLMouse;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -22,7 +22,7 @@ public class ChatScreenMixin
 	@Inject(method = "keyPressed", at = @At("HEAD"), cancellable = true)
 	public void keyPressed(KeyEvent input, CallbackInfoReturnable<Boolean> cir)
 	{
-		if (input.key() == ChatChannels.config.switchChannelKey.getKeyCode())
+		if ((input.modifiers() & ChatChannels.config.switchChannelKey.getKeyCode()) != 0)
 		{
 			++ChatChannels.selectedChannel;
 			if (ChatChannels.selectedChannel >= ChatChannels.channels.size())
@@ -38,7 +38,7 @@ public class ChatScreenMixin
 	@Inject(method = "mouseClicked", at = @At("HEAD"), cancellable = true)
 	public void mouseClicked(MouseButtonEvent click, boolean doubled, CallbackInfoReturnable<Boolean> cir)
 	{
-		if (click.button() != GLFW.GLFW_MOUSE_BUTTON_LEFT)
+		if (click.button() != SDLMouse.SDL_BUTTON_LEFT)
 		{
 			return;
 		}

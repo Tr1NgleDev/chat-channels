@@ -1,9 +1,11 @@
 package dev.tr1ngle.chatchannels;
 
-import org.lwjgl.glfw.GLFW;
+import org.lwjgl.sdl.SDL;
 
 import me.shedaniel.autoconfig.ConfigData;
 import me.shedaniel.autoconfig.annotation.Config;
+import org.lwjgl.sdl.SDLKeycode;
+import org.lwjgl.sdl.SDL_KeyboardEvent;
 
 @Config(name = "chat-channels")
 public class ModConfig implements ConfigData
@@ -13,11 +15,11 @@ public class ModConfig implements ConfigData
 	
 	public static enum Keybind
 	{
-		LeftAlt("Left Alt", GLFW.GLFW_KEY_LEFT_ALT),
-		RightAlt("Right Alt", GLFW.GLFW_KEY_RIGHT_ALT),
-		LeftCtrl("Left Ctrl", GLFW.GLFW_KEY_LEFT_CONTROL),
-		RightCtrl("Right Ctrl", GLFW.GLFW_KEY_RIGHT_CONTROL),
-		RightShift("Right Shift", GLFW.GLFW_KEY_RIGHT_SHIFT),
+		LeftAlt("Left Alt", SDLKeycode.SDL_KMOD_LALT),
+		RightAlt("Right Alt", SDLKeycode.SDL_KMOD_RALT),
+		LeftCtrl("Left Ctrl", SDLKeycode.SDL_KMOD_LCTRL),
+		RightCtrl("Right Ctrl", SDLKeycode.SDL_KMOD_RCTRL),
+		RightShift("Right Shift", SDLKeycode.SDL_KMOD_RSHIFT),
 		;
 
 		private final String name;
